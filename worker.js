@@ -12,7 +12,7 @@
  * curl requests to / receive the plain-text terminal portfolio.
  */
 
-const SITE_ORIGIN = "https://YOUR-USERNAME.github.io";
+const SITE_ORIGIN = "https://s-rahmankaium.github.io/entropymaxx/";
 const TERMINAL = `ENTROPYMAXX
 ===========
 
