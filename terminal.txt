@@ -1,0 +1,39 @@
+ENTROPYMAXX
+===========
+
+Curious by nature. Built to explore.
+
+I'm interested in how software works beneath the surface —
+from the logic that builds applications to the details that make them secure.
+
+ABOUT
+-----
+A self-directed learner exploring programming, web technologies
+and cybersecurity. I enjoy understanding systems by taking them
+apart, experimenting, documenting what I learn and building
+small things along the way.
+
+CURRENT INTERESTS
+-----------------
+[01] Web security       HTTP | authentication | testing
+[02] Programming        Python | C | problem solving
+[03] Networking         Protocols | infrastructure | fundamentals
+[04] Security research  Learning | labs | responsible practice
+
+SELECTED WORK
+-------------
+[01] WebSecurity
+     Hands-on learning space for web security concepts,
+     experiments and notes.
+     https://github.com/S-rahmanKaium/WebSecurity
+
+[02] SQL practice
+     SQL exercises and practice collected while building
+     a stronger understanding of querying and databases.
+     https://github.com/S-rahmanKaium/sql-practice
+
+CONTACT
+-------
+GitHub: https://github.com/S-rahmanKaium
+
+Still becoming.

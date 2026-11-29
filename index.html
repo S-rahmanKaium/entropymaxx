@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="entropymaxx — developer and security learner.">
+  <title>entropymaxx — digital garden</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050505;
+      --fg: #e7e7e7;
+      --muted: #858585;
+      --line: rgba(255,255,255,.13);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--mono); }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: white; }
+    .topline {
+      position: absolute; z-index: 3; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 25px clamp(20px, 5vw, 76px); color: rgba(230,230,230,.58);
+      font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .topline nav { display: flex; gap: clamp(14px, 3vw, 34px); }
+    .topline a { transition: color .2s ease; }
+    .hero { position: relative; height: 100svh; min-height: 540px; background: #050505; overflow: hidden; }
+    #field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .scroll-cue {
+      position: absolute; bottom: 27px; left: 50%; transform: translateX(-50%);
+      color: rgba(220,220,220,.4); font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+    }
+    main { overflow: hidden; }
+    .section {
+      position: relative;
+      padding: clamp(88px, 12vw, 164px) clamp(22px, 10vw, 150px);
+      border-top: 1px solid var(--line);
+      isolation: isolate;
+    }
+    .section::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0; bottom: 0; left: clamp(10px, 3.5vw, 52px);
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,.09) 12%, rgba(255,255,255,.04) 88%, transparent);
+    }
+    .section-inner { position: relative; }
+    .section-inner::after {
+      content: "FIELD NOTES / ENTROPYMAXX";
+      position: absolute;
+      top: 3px; right: 0;
+      color: rgba(255,255,255,.22);
+      font-size: 8px; letter-spacing: .18em;
+    }
+    .section-inner { width: min(100%, 1100px); margin: 0 auto; }
+    .eyebrow { color: var(--muted); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    h1, h2, p { margin-top: 0; }
+    h2 {
+      margin: 22px 0 30px; max-width: 850px; font-family: var(--serif);
+      font-size: clamp(42px, 7.2vw, 94px); line-height: .98; font-weight: 400;
+      letter-spacing: -.055em;
+    }
+    .intro-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(35px, 8vw, 120px); align-items: start; }
+    .lead { max-width: 660px; color: #c5c5c5; font-family: var(--serif); font-size: clamp(21px, 2.6vw, 31px); line-height: 1.45; }
+    .body-copy { max-width: 520px; color: var(--muted); font-size: 12px; line-height: 2; }
+    .small-label { color: #eee; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 13px; }
+    .focus-list { border-top: 1px solid var(--line); }
+    .focus-row {
+      display: grid; grid-template-columns: 60px 1fr auto; gap: 20px; align-items: baseline;
+      padding: 22px 0; border-bottom: 1px solid var(--line);
+    }
+    .focus-row .num { color: #666; font-size: 10px; }
+    .focus-row strong { font-family: var(--serif); font-size: clamp(23px, 3vw, 34px); font-weight: 400; }
+    .focus-row span:last-child { color: var(--muted); font-size: 10px; text-align: right; }
+    .work-grid { margin-top: 55px; border-top: 1px solid var(--line); }
+    .work-card {
+      position: relative; min-height: 0; padding: 27px 4px 30px;
+      display: grid; grid-template-columns: 70px minmax(0,1fr) 150px;
+      gap: 20px; align-items: start;
+      border: 0; border-bottom: 1px solid var(--line);
+      background: transparent;
+      transition: padding-left .25s ease, border-color .25s ease;
+    }
+    .work-card:hover { padding-left: 12px; border-color: rgba(255,255,255,.48); transform: none; }
+    .work-card .tag { color: #777; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .work-card h3 { margin: 0 0 10px; font-family: var(--serif); font-size: clamp(28px, 4vw, 43px); font-weight: 400; }
+    .work-card p { max-width: 520px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.9; }
+    .work-card .open { margin-top: 7px; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; text-align: right; color: #aaa; }
+    .work-card::after {
+      content: "↗"; position: absolute; right: 0; bottom: 26px;
+      color: #777; opacity: 0; transition: opacity .2s ease;
+    }
+    .work-card:hover::after { opacity: 1; }
+    .focus-row { transition: padding-left .2s ease; }
+    .focus-row:hover { padding-left: 9px; }
+    ::selection { background: #e8e8e8; color: #050505; }
+    .note { color: var(--muted); font-size: 10px; line-height: 1.8; margin-top: 20px; }
+    .contact-wrap { display: flex; justify-content: space-between; align-items: end; gap: 35px; }
+    .contact-wrap h2 { margin-bottom: 0; }
+    .contact-link { display: inline-block; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,.5); font-size: 12px; white-space: nowrap; }
+    footer {
+      padding: 25px clamp(22px, 5vw, 76px); border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 20px; color: #666;
+      font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .topline { padding-top: 19px; }
+      .topline nav { gap: 12px; }
+      .topline nav a { font-size: 8px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 28px; }
+      .work-card { grid-template-columns: 38px minmax(0,1fr); gap: 12px; padding-right: 24px; }
+      .work-card .open { grid-column: 2; text-align: left; }
+      .work-card::after { right: 2px; }
+      .section-inner::after { display: none; }
+      .focus-row { grid-template-columns: 35px 1fr; }
+      .focus-row span:last-child { grid-column: 2; text-align: left; }
+      .contact-wrap { align-items: start; flex-direction: column; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero" id="home" aria-label="Generative typography hero">
+    <div class="topline">
+      <a href="#home" aria-label="Back to top">E / M</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#focus">Focus</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <canvas id="field" aria-label="Generative typography. Move your cursor near the centre to reveal the name."></canvas>
+    <div class="scroll-cue">Scroll to explore&nbsp; ↓</div>
+  </section>
+
+  <main>
+    <section class="section" id="about">
+      <div class="section-inner">
+        <div class="eyebrow">01 / A little about me</div>
+        <div class="intro-grid">
+          <div>
+            <h2>Curious by nature.<br>Built to explore.</h2>
+            <p class="lead">I’m interested in how software works beneath the surface — from the logic that builds applications to the details that make them secure.</p>
+          </div>
+          <div>
+            <div class="small-label">The short version</div>
+            <p class="body-copy">I’m a self-directed learner exploring programming, web technologies and cybersecurity. I enjoy understanding systems by taking them apart, experimenting, documenting what I learn and building small things along the way.</p>
+            <p class="body-copy">This site is a growing collection of experiments, notes and projects. Not a finished story — more like a work in progress.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="focus">
+      <div class="section-inner">
+        <div class="eyebrow">02 / Current interests</div>
+        <h2>Things I’m<br>working through.</h2>
+        <div class="focus-list">
+          <div class="focus-row"><span class="num">01</span><strong>Web security</strong><span>HTTP · authentication · testing</span></div>
+          <div class="focus-row"><span class="num">02</span><strong>Programming</strong><span>Python · C · problem solving</span></div>
+          <div class="focus-row"><span class="num">03</span><strong>Networking</strong><span>Protocols · infrastructure · fundamentals</span></div>
+          <div class="focus-row"><span class="num">04</span><strong>Security research</strong><span>Learning · labs · responsible practice</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-inner">
+        <div class="eyebrow">03 / Selected work</div>
+        <h2>Small steps.<br>Real experiments.</h2>
+        <div class="work-grid">
+          <a class="work-card" href="https://github.com/S-rahmanKaium/WebSecurity" target="_blank" rel="noreferrer">
+            <div class="tag">01</div>
+            <div>
+              <div class="tag">Learning repository</div>
+              <h3>WebSecurity</h3>
+              <p>A hands-on learning space for web security concepts, experiments and notes as I work through the fundamentals.</p>
+            </div>
+            <div class="open">View repository ↗</div>
+          </a>
+          <a class="work-card" href="https://github.com/S-rahmanKaium/sql-practice" target="_blank" rel="noreferrer">
+            <div class="tag">02</div>
+            <div>
+              <div class="tag">Practice repository</div>
+              <h3>SQL practice</h3>
+              <p>SQL exercises and practice collected while building a stronger understanding of querying and databases.</p>
+            </div>
+            <div class="open">View repository ↗</div>
+          </a>
+        </div>
+        <p class="note">These are learning projects and practice repositories — the collection will grow as I build and document more.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-inner">
+        <div class="eyebrow">04 / Contact</div>
+        <div class="contact-wrap">
+          <div>
+            <h2>Have an idea?<br>Let’s connect.</h2>
+            <p class="body-copy">Open to thoughtful conversations, collaboration and exchanging ideas about development and security.</p>
+          </div>
+          <a class="contact-link" href="https://github.com/S-rahmanKaium" target="_blank" rel="noreferrer">Find me on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>entropymaxx</span>
+    <span>Still becoming — © <span id="year"></span></span>
+  </footer>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("field");
+      const ctx = canvas.getContext("2d", { alpha:false });
+      const WORD = "entropymaxx";
+      const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+-=<>?/\\[]{}";
+      const s = {
+        w: innerWidth, h: innerHeight, dpr: 1, cw: 12, ch: 19,
+        cols: 0, rows: 0, cells: [], mx: -10000, my: -10000,
+        reveal: 0, targetReveal: 0, last: 0
+      };
+
+      const rand = (n) => Math.random() * n;
+      const randomChar = () => GLYPHS[(rand(GLYPHS.length)) | 0];
+
+      function resize() {
+        s.w = innerWidth; s.h = innerHeight;
+        s.dpr = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(s.w * s.dpr);
+        canvas.height = Math.floor(s.h * s.dpr);
+        ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+        s.cw = s.w < 600 ? 10 : 12;
+        s.ch = s.w < 600 ? 16 : 19;
+        s.cols = Math.ceil(s.w / s.cw);
+        s.rows = Math.ceil(s.h / s.ch);
+        s.cells = Array.from({length:s.cols*s.rows}, () => ({
+          char:randomChar(), alpha:.08+rand(.30),
+          next:rand(1200), speed:.4+rand(1.5), phase:rand(8)
+        }));
+      }
+
+      function updatePointer(x, y) {
+        s.mx = x; s.my = y;
+        // Invisible activation area around the centre. No ring or marker is rendered.
+        const rx = Math.max(100, Math.min(180, s.w * .16));
+        const ry = 48;
+        const dx = (x - s.w/2) / rx;
+        const dy = (y - s.h/2) / ry;
+        s.targetReveal = dx*dx + dy*dy <= 1 ? 1 : 0;
+      }
+
+      let revealStartedAt = 0;
+
+      function draw(now) {
+        const dt = Math.min(40, now - (s.last || now));
+        s.last = now;
+
+        const wasRevealed = s.reveal > .98;
+        const easing = s.targetReveal ? .095 : .065;
+        s.reveal += (s.targetReveal - s.reveal) * (1 - Math.pow(1-easing, dt/16.67));
+        if (Math.abs(s.reveal - s.targetReveal) < .002) s.reveal = s.targetReveal;
+
+        if (s.targetReveal && s.reveal > .98 && !revealStartedAt) {
+          revealStartedAt = now;
+        }
+        if (!s.targetReveal && s.reveal < .05) {
+          revealStartedAt = 0;
+        }
+
+        // After five seconds of an uninterrupted reveal, the name enters a subtle
+        // Library-of-Babel-style character shuffle while remaining recognisable.
+        const shuffleAge = revealStartedAt ? now - revealStartedAt : 0;
+        const shuffleStrength = s.targetReveal && shuffleAge > 5000
+          ? Math.min(.48, .20 + .28 * (0.5 + 0.5 * Math.sin(now * .0012)))
+          : 0;
+
+        ctx.fillStyle = "#050505";
+        ctx.fillRect(0, 0, s.w, s.h);
+        ctx.font = `${s.w < 600 ? 10 : 11}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+        ctx.textBaseline = "top";
+
+        const wordStart = Math.floor((s.cols - WORD.length) / 2);
+        const wordRow = Math.floor(s.rows / 2);
+        const wordOffsetX = (s.w - s.cols*s.cw) / 2;
+        const wordOffsetY = (s.h - s.rows*s.ch) / 2;
+
+        for (let row=0; row<s.rows; row++) {
+          for (let col=0; col<s.cols; col++) {
+            const index = row*s.cols+col;
+            const cell = s.cells[index];
+            cell.next -= dt * cell.speed;
+            if (cell.next <= 0) {
+              cell.char = randomChar();
+              cell.alpha = .07 + rand(.31);
+              cell.next = 100 + rand(1700);
+            }
+
+            let char = cell.char;
+            let alpha = cell.alpha + .018*Math.sin(now*.00065+cell.phase);
+            let isNameCell = false;
+
+            if (row === wordRow && col >= wordStart && col < wordStart + WORD.length) {
+              const letterIndex = col - wordStart;
+              const local = Math.max(0, Math.min(1, (s.reveal - letterIndex*.012) / .86));
+              if (local > 0) {
+                isNameCell = true;
+                const settledLetter = WORD[letterIndex];
+
+                // During the first reveal, random glyphs resolve into the name.
+                char = Math.random() < local ? settledLetter : randomChar();
+
+                // Once the name has been visible for five seconds, individual
+                // letters occasionally scramble, then settle back into place.
+                if (local > .96 && shuffleStrength > 0 && Math.random() < shuffleStrength) {
+                  char = randomChar();
+                }
+                alpha = .10 + .82*local;
+              }
+            }
+
+            const x = wordOffsetX + col*s.cw;
+            const y = wordOffsetY + row*s.ch;
+            const brightness = isNameCell ? 225 : 155 + Math.floor(65*Math.max(0, Math.sin(now*.0004+cell.phase)));
+            ctx.fillStyle = `rgba(${brightness},${brightness},${brightness},${Math.max(.035, Math.min(.96,alpha))})`;
+            ctx.fillText(char, x, y);
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      addEventListener("resize", resize, {passive:true});
+      addEventListener("mousemove", e => updatePointer(e.clientX,e.clientY), {passive:true});
+      addEventListener("mouseleave", () => updatePointer(-10000,-10000));
+      addEventListener("touchstart", e => {
+        const t=e.touches[0]; if(t) updatePointer(t.clientX,t.clientY);
+      }, {passive:true});
+      addEventListener("touchend", () => updatePointer(-10000,-10000), {passive:true});
+
+      resize();
+      requestAnimationFrame(draw);
+    })();
+  </script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
