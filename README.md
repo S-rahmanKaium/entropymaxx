@@ -36,7 +36,25 @@ To retrieve the browser HTML through the same endpoint:
 ```bash
 curl -A "Mozilla/5.0" https://entropymaxx.standerstate098.workers.dev/
 ```
+### Windows
 
+The terminal portfolio also works on Windows 10 and Windows 11.
+
+Open PowerShell, Windows Terminal, or Command Prompt and run:
+
+```powershell
+curl.exe https://entropymaxx.standerstate098.workers.dev/
+```
+
+For plain-text output without ANSI colours:
+
+```powershell
+curl.exe "https://entropymaxx.standerstate098.workers.dev/?plain=1"
+```
+
+**Note:** Use `curl.exe` in PowerShell to call the actual curl executable instead of its historical `curl` alias.
+
+Modern Windows Terminal and PowerShell support ANSI colour sequences.
 ## How it works
 
 The project uses two services:
